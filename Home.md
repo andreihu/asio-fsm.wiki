@@ -85,9 +85,11 @@ This library provides helpers to implement state machines via a different patter
 
 ### Tutorial
 
-Step 1. Simple resolver
+- The basics: [Tick-tock](https://github.com/andreihu/asio-fsm/wiki/Tick-tock)
+- Adapting events:
+- State adapters:
+- Context
+- Visitors
 
-
-
-### Example
+### Full fledged example
 Refer to the implementation in examples/tcp_client
