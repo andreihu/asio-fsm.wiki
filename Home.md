@@ -1,12 +1,6 @@
 # asio-fsm
 Finite State Machine programming pattern for C++/ASIO
 
-## Project status
-The project is in pre-alpha state. I am experimenting with the concept and try prove that it covers usecases properly.
-
-## Motivation
-While creating Asio programs, usually we're using the mental concept of a Finite State Machine (FSM).
-
 ### A legacy approach
 Let's consider the following state machine of a fault tolerant peer class:
 - Resolving + [Resolved] => Connecting
@@ -89,16 +83,11 @@ This library provides helpers to implement state machines via a different patter
 - Contextual information should be kept outside the states in a context class.
 - Perform compile time checks on state machine sanity (unhandled events, end state reachability) and give helpful diagnostics
 
+### Tutorial
+
+Step 1. Simple resolver
+
+
+
 ### Example
 Refer to the implementation in examples/tcp_client
-
-## Requirements
-Since the library is header only, nothing is needed to use it beyond a C++17 compliant compiler (checked with g++ and clang++) and Asio itself.
-
-### Optional requirements
-- CMake (to build examples)
-- Boost (to build examples)
-
-  
-## License
-BSD
