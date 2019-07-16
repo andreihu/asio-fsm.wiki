@@ -4,16 +4,8 @@ Finite state machines are an important tool to model event driven systems. Async
 
 ## A legacy approach
 Let's consider the following state machine of a fault tolerant peer class:
-- Resolving + [Resolved] => Connecting
-- Resolving + [Failed] => Backoff
-- Resolving + [Stopped] => Completed
-- Online + [Connected] => Online
-- Online + [Failed] => Backoff
-- Online + [Stopped] => Completed
-- Connected + [Failed] => Backoff
-- Connected + [Stopped] => Completed
-- Backoff + [Timeout] => Resolving
-- Backoff + [Stopped] => Completed
+
+![tcp-client-fsm](https://github.com/andreihu/asio-fsm/blob/master/docs/examples/tcp-client-fsm.png)
 
 State machines like that are usually implemented in a "monolithic" class. Something along the lines of:
 
