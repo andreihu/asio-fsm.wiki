@@ -43,6 +43,8 @@ private:
     void on_enter_online();
     void on_enter_backoff();
     void on_enter_completed();
+
+    // + a series of event handlers left out 
 private:
     using proto = asio::ip::tcp;
     struct session {
