@@ -1,6 +1,6 @@
 In this example we're gonna show how to make a very simple state machine.
 
-(TODO: Implement the state machine)
-(TODO: Link to state machinge graph)
+![tick-tock fsm](https://github.com/andreihu/asio-fsm/blob/master/docs/examples/tick-tock-fsm.png)
+
 (TODO: Link to source code)
 
