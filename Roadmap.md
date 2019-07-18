@@ -24,7 +24,7 @@ Expected: 2019 Q3
 
 Expected: 2019 Q4
 
-## Release
+## Release candidate
 
 - Stabilize API
 - Tutorial
