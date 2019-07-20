@@ -4,6 +4,31 @@ In this example we're gonna show how to make a very simple state machine.
 
 As it can be seen, this example is very simple, it's mainly about two states ("ticked" and "tocked") and a third technical one (completed). In "ticked" and "tocked" states the machine waits for an event which is delivered by a timer. When the machine enters a state, an asio::steady_timer is being initialized and after some time, the callback generates an event ("tick" or "tock"), which triggers a state change.
 
+## Event implementation
+
+Let's see the events for this example:
+
+```
+struct tick {};
+struct tock {};
+
+class terminated {
+public:
+    terminated() = default;
+    terminated(const std::error_code& ec) noexcept: ec(ec) {}
+
+    operator std::error_code() const {
+        return ec;
+    }
+
+    std::error_code ec;
+};
+```
+
+They are really easy. All that is interesting is that the 'terminated' event carries an std::error_code that is being reported back to from the state machine to the caller.
+
+An important rule is that events has to be copyable.
+
 ## State implementation
 
 Let's see the implementation for the "ticked" state:
@@ -41,12 +66,42 @@ Remarks:
 
 Implementation of the tocked event is almost the same as this one (eventually this could be templatized to avoid repetition).
 
+## The plumbing
+
+We need a context class which is carrying around global state in the state machine. As a minimum it might contain a reference to the io_service.
+
+```
+struct context {
+    context(asio::io_service& io) : io(io) {}
+    asio::io_service& io;
+};
+```
+
+Also we need some state factory specialization which is going to tell how to construct the new state from the event and the context. The state factory specialization has to return a std::tuple, which will be fed to the next state's constructor.
+
+```
+namespace afsm {
+template<typename Event>
+struct state_factory<ticked, Event, context> {
+    auto operator()(const Event&, context& ctx) const {
+        return std::make_tuple(std::ref(ctx.io));
+    }
+};
+
+template<typename Event>
+struct state_factory<tocked, Event, context> {
+    auto operator()(const Event&, context& ctx) const {
+        return std::make_tuple(std::ref(ctx.io));
+    }
+};
+```
+
 ## Running the example
 
 Running the example first dumps the state machine transition diagram (more on this later). And then we can see that state changes happen every 3 seconds. Sending SIGINT to the process gracefully terminates the state machine.
 
 ```
-# build/bin/tick_tock
+$ build/bin/tick_tock
 digraph {
 node [shape="rectangle"]
 completed [shape="ellipse"]
