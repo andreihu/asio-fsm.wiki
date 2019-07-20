@@ -96,6 +96,27 @@ struct state_factory<tocked, Event, context> {
 };
 ```
 
+## Putting it all together
+
+Now we have all pieces at hand let's see how we compose the state machine:
+
+```
+struct tick_tock_traits {
+    using start_state = ticked;
+    using end_state = completed;
+    using context = ::context;
+    using result = std::error_code;
+    using transitions = afsm::transitions<
+        afsm::transition<ticked, tock, tocked>,
+        afsm::transition<ticked, terminated, completed>,
+        afsm::transition<tocked, tick, ticked>,
+        afsm::transition<tocked, terminated, completed>
+    >;
+};
+
+using tick_tock = afsm::state_machine<tick_tock_traits>;
+```
+
 ## Running the example
 
 Running the example first dumps the state machine transition diagram (more on this later). And then we can see that state changes happen every 3 seconds. Sending SIGINT to the process gracefully terminates the state machine.
