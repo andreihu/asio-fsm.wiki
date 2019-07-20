@@ -39,7 +39,28 @@ Remarks:
 
 Implementation of the tocked event is almost the same as this one (eventually this could be templatized to avoid repetition).
 
+## Running the example
 
+Running the example first dumps the state machine transition diagram (more on this later). And then we can see that state changes happen every 3 seconds. Sending SIGINT to the process gracefully terminates the state machine.
+
+```
+# build/bin/tick_tock
+digraph {
+node [shape="rectangle"]
+completed [shape="ellipse"]
+"ticked" -> "tocked" [label="tock"]
+"ticked" -> "completed" [label="terminated"]
+"tocked" -> "ticked" [label="tick"]
+"tocked" -> "completed" [label="terminated"]
+}
+[2019-07-20 13:05:08.837]: 'ticked' state entered
+[2019-07-20 13:05:11.838]: 'tocked' state entered
+[2019-07-20 13:05:14.840]: 'ticked' state entered
+[2019-07-20 13:05:17.840]: 'tocked' state entered
+[2019-07-20 13:05:20.843]: 'ticked' state entered
+^C[2019-07-20 13:05:22.558]: got SIGINT, exiting
+[2019-07-20 13:05:22.558]: client done
+```
 
 For further info, please look at the [source code](https://github.com/andreihu/asio-fsm/tree/master/examples/tick_tock)
 
